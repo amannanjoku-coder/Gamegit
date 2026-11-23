@@ -1,23 +1,43 @@
 package game;
 
 public class Safe extends Item {
-	private boolean open;
-	private boolean close;
+	private boolean opened;
+	private boolean closed;
 	
 	public Safe() {
 		super("safe", true);
-		open = false;
-		close = false;
+		opened = false;
+		closed = false;
 	}
 	@Override
-	public void use() {
-		if(open) {
-			Game.print("The safe has been open already.");
-			return;
+	public void open() {
+		if(opened) {
+			Game.print("You open the safe and it's empty.");
 		}
-		open = true;
-		Game.currentRoom.addItem(new Notebook());
+		else if (opened) {
+			if(Game.getItem("password")==null)
+				Game.print("You);
+		opened = true;
+		Game.getCurrentRoom().addItem(new Notebook());
 		Game.print("You open the " + getName() + "and find a notebook.");
 	}
 
+}
+	
+	@Override
+	public void close() {
+		if (Game.getCurrentRoom().getName().equals("attic")) {
+			if (closed) {
+				Game.print("The safe has been opened already boi.");
+		}
+		else {
+			closed = true;
+			Game.print("The safe is now closed.");
+		}
+		
+		}
+		else {
+		Game.print("There is no safe in here boi.");
+		}
+	}
 }

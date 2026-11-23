@@ -109,7 +109,32 @@ public class Game {
     	}
     	Game.print("You don't have a " + name );
     	}
+    
+  public static void open(String name) {
+	  Item item = currentRoom.getItem(name);
+	  if (item == null) {
+		  Game.print("The " + name + " is not here");
+	  } else {
+		  item.open();
+	  }
+  }
+  public static void close(String name) {
+	  Item item = currentRoom.getItem(name);
+	  if (item == null) {
+		  Game.print("The " + name + " is not here");
+	  } else {
+		  item.close();
+	  }
+  }
   
+  public static void read(String name) {
+	  Item item = currentRoom.getItem(name);
+	  if (item == null) {
+		  Game.print("The " + name + " is not here");
+	  } else {
+		  item.read();
+	  }
+  }
     public static void showInventory() {
     	if (inventory.isEmpty()) {
     		Game.print("You are carrying nothing.");
@@ -180,6 +205,27 @@ public class Game {
                 		Game.print("Use what?");
                 	} else {
                 		useItem(words[words.length - 1]);
+                	}
+                	break;
+                case "open":
+                	if (words.length < 2) {
+                		Game.print("Open what?");
+                	} else {
+                		open(words[words.length- 1]);
+                	}
+                	break;
+                case "close":
+                	if (words.length < 2) {
+                		Game.print("Close what?");
+                	} else {
+                		open(words[words.length- 1]);
+                	}
+                	break;
+                case "read":
+                	if (words.length < 2) {
+                		Game.print("What am I reading again?");
+                	} else {
+                		open(words[words.length- 1]);
                 	}
                 	break;
                 case "i":

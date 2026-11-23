@@ -27,7 +27,7 @@ public class NPC {
 	public int getResponse() {
 		
 	}
-	Game.print(0:"Got any gum?"); 
+	Game.print(0: "Got any gum?"); 
 	Game.print(1: "You can't help me, I'm here to help you."); 
-		Game.print(2: "Can I have 50 cents?")
+	Game.print(2: "Can I have 50 cents?");
 }

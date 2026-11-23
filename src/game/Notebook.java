@@ -1,20 +1,20 @@
 package game;
 
 public class Notebook extends Item {
-	public boolean read;
+	public boolean reads;
 	
 	public Notebook() {
 		super("notebook");
-		read = false;
+		reads = false;
 	}
 	@Override
 	public void read() {
-		if (read) {
+		if (reads) {
 			Game.print("You read the " + getName() + ",nothing valuable is in here.");
 		}
 		else {
 			Game.inventory.add(new Item("password"));
-			read = true;
+			reads = true;
 			Game.print("You read the " + getName() + "and find the password.");
 		}
 	}
