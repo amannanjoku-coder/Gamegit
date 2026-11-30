@@ -15,8 +15,8 @@ public class Safe extends Item {
 			Game.print("You open the safe and it's empty.");
 		}
 		else if (opened) {
-			if(Game.getItem("password")==null)
-				Game.print("You);
+			if(Game.showInventory("password")==null)
+				Game.print("You don't have to passcode to open the safe.");
 		opened = true;
 		Game.getCurrentRoom().addItem(new Notebook());
 		Game.print("You open the " + getName() + "and find a notebook.");

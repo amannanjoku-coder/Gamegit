@@ -145,6 +145,14 @@ public class Game {
     	}
     }
 }
+    //public static Item getItem(String i) {
+    //	for (Item item:items) {
+    	//	if(item.getName().equals(i)){
+    		//	return item;
+    		//}
+    	//}
+    //	return null;
+   // }
     public static void saveGame() {
     	try {
     		 File saveFile = new File ("save0.sav");
