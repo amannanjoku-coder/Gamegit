@@ -23,15 +23,15 @@ public class World {
 	
 	public static Room buildWorld() {
 		Item officekey = new OfficeKey();
+		Item safe = new Safe();
 		Item tool = new Tool();
 		Item musics = new Item("musicbox");
 		Item flash = new Item("flashlight");
 		Item knife = new Item("knife");
 		Item orbs = new Item("mysteriousorb");
-		Item safe = new Item("safe", true);
+		Item safes = new Item("safe", true);
 		Item couch = new Item("couch", true);
 		Item bed = new Item ("bed", true);
-		Item notebook = new Item ("notebook");
 		
 		Room livingRoom = new Room("Living Room"); /*"Small living room with a couch and a coffee table.", tool, musics);*/
 		Room office = new Room("Office");// "Go get work done.");
@@ -49,7 +49,7 @@ public class World {
 		bedroom.addItem(officekey);
 		bedroom.addItem(bed);
 		attic.addItem(safe);
-		office.addItem(notebook);
+		
 		
 		livingRoom.addExit(office, 1);
 		livingRoom.addExit(bedroom, 2);

@@ -14,15 +14,21 @@ public class Safe extends Item {
 		if(opened) {
 			Game.print("You open the safe and it's empty.");
 		}
-		else if (opened) {
-			if(Game.showInventory("password")==null)
-				Game.print("You don't have to passcode to open the safe.");
-		opened = true;
-		Game.getCurrentRoom().addItem(new Notebook());
+		else if(Game.seeItem("password")==null) {
+			Game.print("You don't have the passcode to open the safe.");
+	} else if (Game.seeItem("notebook") == null) {
+			Game.getCurrentRoom().addItem(new Notebook());
+			opened = true;
+			closed = false;
 		Game.print("You open the " + getName() + "and find a notebook.");
+	} else {
+		opened = true;
+		closed = false;
+		Game.print("You open the " + getName() + "and find it empty.");
+	}
 	}
 
-}
+
 	
 	@Override
 	public void close() {

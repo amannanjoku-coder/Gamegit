@@ -145,14 +145,17 @@ public class Game {
     	}
     }
 }
-    //public static Item getItem(String i) {
-    //	for (Item item:items) {
-    	//	if(item.getName().equals(i)){
-    		//	return item;
-    		//}
-    	//}
-    //	return null;
-   // }
+    public static Item seeItem(String name) {
+    	Item item = currentRoom.getItem(name);
+    	if (item == null) {
+    		for (Item i :inventory) {
+    			if (i.getName().equalsIgnoreCase(name)) {
+    				return i;
+    		}
+    	}
+    }
+   	return item;
+    }
     public static void saveGame() {
     	try {
     		 File saveFile = new File ("save0.sav");
