@@ -229,7 +229,7 @@ public class Game {
                 	if (words.length < 2) {
                 		Game.print("Close what?");
                 	} else {
-                		open(words[words.length- 1]);
+                		close(words[words.length- 1]);
                 	}
                 	break;
                 case "read":
